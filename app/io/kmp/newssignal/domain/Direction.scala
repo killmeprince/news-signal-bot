@@ -11,11 +11,11 @@ object Direction {
   }
 
   case object Down extends Direction {
-    override def code: String = "DOWN"
+    override val code: String = "DOWN"
   }
 
   case object Flat extends Direction {
-    override def code: String = "FLAT"
+    override val code: String = "FLAT"
   }
 
   val all: List[Direction] = List(Up, Down, Flat)
@@ -23,7 +23,7 @@ object Direction {
   def fromString(value: String): Either[String, Direction] = {
     value.trim.toUpperCase() match {
       case "UP" => Right(Up)
-      case "DOWN" => Right(Up)
+      case "DOWN" => Right(Down)
       case "FLAT" => Right(Flat)
       case other => Left(s"Unknown direction: $other")
     }
